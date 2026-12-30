@@ -46,8 +46,9 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   update();
 })();
 
-/* Book: tilts open and starts turning pages when it scrolls into view.
-   Pauses off screen. Tap pauses or resumes. Stays a closed book under Reduce Motion. */
+/* Book: each time it scrolls into view it tilts, the cover opens and the pages
+   start turning. It closes again once it is off screen, so the opening replays.
+   Tap pauses or resumes. Stays a closed book under Reduce Motion. */
 (() => {
   const book = $('[data-book]');
   if (!book) return;
@@ -56,6 +57,7 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       if (e.isIntersecting && e.intersectionRatio >= 0.5) book.classList.add('is-open');
+      if (!e.isIntersecting) book.classList.remove('is-open');
       book.classList.toggle('is-live', e.isIntersecting);
     });
   }, { threshold: [0, 0.5] });
@@ -66,21 +68,29 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   });
 })();
 
-/* Scroll reveal: blocks rise in once, staggered within each section */
+/* Scroll reveal: blocks rise in, staggered within each section, every time they
+   come back into view (not only on the first load). */
 (() => {
   const sections = $$('main > section:not(#top)');
   if (!sections.length || !('IntersectionObserver' in window)) return;
+  const timers = new WeakMap();
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
-      if (!e.isIntersecting) return;
       const el = e.target;
-      io.unobserve(el);
-      el.classList.add('in');
-      // Hand the element back to its own styles (hover lift, etc.) once it has landed.
-      const wait = 900 + (parseFloat(el.style.getPropertyValue('--d')) || 0);
-      setTimeout(() => { el.classList.remove('reveal', 'in'); el.style.removeProperty('--d'); }, wait);
+      clearTimeout(timers.get(el));
+      if (e.isIntersecting && e.intersectionRatio >= 0.12) {
+        if (!el.classList.contains('reveal')) return; // already landed
+        el.classList.add('in');
+        // Hand the element back to its own styles (hover lift, etc.) once it has landed.
+        const wait = 900 + (parseFloat(el.style.getPropertyValue('--d')) || 0);
+        timers.set(el, setTimeout(() => el.classList.remove('reveal', 'in'), wait));
+      } else if (!e.isIntersecting) {
+        // Fully off screen: reset so it animates in again next time.
+        el.classList.remove('in');
+        el.classList.add('reveal');
+      }
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  }, { threshold: [0, 0.12] });
 
   sections.forEach((sec) => {
     let blocks = [...sec.children];
@@ -93,12 +103,31 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
       else items.push(block);
     });
     items.forEach((el, i) => {
-      if (el.hidden) return;
       el.classList.add('reveal');
       el.style.setProperty('--d', `${Math.min(i, 6) * 70}ms`);
       io.observe(el);
     });
   });
+})();
+
+/* Hero: replay its entrance whenever it scrolls back into view */
+(() => {
+  const hero = $('#top');
+  if (!hero || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const parts = $$('.rise, .photo-in, .draw', hero.parentElement || hero);
+  let away = false;
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) { away = true; return; }
+    if (!away) return;
+    away = false;
+    parts.forEach((el) => {
+      el.style.animation = 'none';
+      void el.offsetWidth; // restart the CSS animation
+      el.style.animation = '';
+    });
+  }, { threshold: 0 });
+  io.observe(hero);
 })();
 
 /* TikTok player sheet */
