@@ -92,6 +92,7 @@ h1, h2, h3 { text-wrap: balance; }
 @container (max-width: 720px) {
   .hide-s { display: none !important; }
   .full-s > a { flex: 1 1 100%; justify-content: center; }
+  .hero-note { flex: 1 1 100%; justify-content: space-between; }
 }
 
 @keyframes fade { from { opacity: 0; } }
