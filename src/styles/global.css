@@ -97,7 +97,7 @@ h1, h2, h3 { text-wrap: balance; }
   .full-s > a { flex: 1 1 100%; justify-content: center; }
   .hero-note { flex: 1 1 100%; justify-content: space-between; }
 
-  /* Story: full-width photo that fades out at the bottom, with the text pulled up over it */
+  /* Story: rounded photo that fades out at the bottom, with the text pulled up over it */
   .story { gap: 0 !important; }
   .story-photo { flex: 1 1 100% !important; max-width: none !important; border-radius: 28px; overflow: hidden; }
   .story-photo img { aspect-ratio: 5 / 4 !important; object-position: 50% 18%; }
