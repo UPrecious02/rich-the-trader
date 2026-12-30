@@ -4,7 +4,7 @@ import BookPageRight from './BookPageRight.astro';
 ---
 <!--
   Closed hardcover at rest. When it scrolls into view it tilts, the cover swings
-  open and two leaves keep turning in a loop. Each leaf's front matches the right
+  open and six leaves riffle through in a loop, one starting every 0.3s. Each leaf's front matches the right
   page and its back matches the left page, so the loop restart is invisible.
   Tap pauses or resumes. See "Book" in global.css and site.js.
 -->
@@ -12,14 +12,12 @@ import BookPageRight from './BookPageRight.astro';
 <span class="book-3d" style="position: absolute; inset: 0; display: block; transform-origin: 0 50%">
 <span aria-hidden="true" style="position: absolute; inset: -6px -8px -6px 0; border-radius: 3px 10px 10px 3px; background: #8A6A2A; box-shadow: 0 40px 80px rgba(0,0,0,0.55)"></span>
 <span style="position: absolute; inset: 0"><BookPageRight /></span>
-<span class="leaf" aria-hidden="true" style="position: absolute; inset: 0">
+{[0, 1, 2, 3, 4, 5].map((i) => (
+<span class="leaf" aria-hidden="true" style={`position: absolute; inset: 0; --i: ${i}`}>
 <span class="face" style="position: absolute; inset: 0"><BookPageRight /></span>
 <span class="face face-back" style="position: absolute; inset: 0"><BookPageLeft /></span>
 </span>
-<span class="leaf" aria-hidden="true" style="position: absolute; inset: 0">
-<span class="face" style="position: absolute; inset: 0"><BookPageRight /></span>
-<span class="face face-back" style="position: absolute; inset: 0"><BookPageLeft /></span>
-</span>
+))}
 <span class="book-cover" style="position: absolute; inset: -6px -8px -6px 0">
 <span class="face" style="position: absolute; inset: 0; box-sizing: border-box; padding: 22px 20px; border-radius: 3px 10px 10px 3px; background: #C9A45A; box-shadow: inset 14px 0 0 #B08C45; color: #0C0A08; display: flex; flex-direction: column; justify-content: space-between">
 <span style="font-size: 12px; font-weight: 600; padding-left: 12px">Rich The Trader</span>
