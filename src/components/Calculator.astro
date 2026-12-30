@@ -1,0 +1,19 @@
+<section style="padding: 0 clamp(20px, 5cqw, 80px) clamp(56px, 8cqw, 112px)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: clamp(28px, 5cqw, 72px); padding: clamp(24px, 4cqw, 48px); border-radius: 24px; background: #181512; border: 1px solid rgba(255,255,255,0.09)">
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<h2 class="d" style="margin: 0; font-size: clamp(28px, 3.9cqw, 50px); line-height: 1.06; letter-spacing: -0.035em">See what one bad trade costs.</h2>
+<p style="margin: 0; color: #A39D95; max-width: 440px">Risk is the first thing I teach. Move the sliders and watch what a losing trade does to an account.</p>
+</div>
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><label for="acc" style="font-weight: 600">Account size</label><span class="d" style="font-size: 20px">£<span data-out="acc">1,000</span></span></div>
+<input id="acc" type="range" min="100" max="10000" step="100" value="1000" data-in="acc" style="width: 100%; height: 44px; margin: 0; accent-color: #C9A45A">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><label for="risk" style="font-weight: 600">Risk per trade</label><span class="d" style="font-size: 20px"><span data-out="risk">2</span>%</span></div>
+<input id="risk" type="range" min="0.5" max="10" step="0.5" value="2" data-in="risk" style="width: 100%; height: 44px; margin: 0; accent-color: #C9A45A">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding-top: 8px">
+<div style="padding: 18px; border-radius: 16px; background: #0C0A08"><div style="font-size: 14px; color: #A39D95">One losing trade</div><div class="d" style="font-size: clamp(24px, 2.6cqw, 32px); letter-spacing: -0.03em; font-variant-numeric: tabular-nums">−£<span data-out="loss">20</span></div></div>
+<div style="padding: 18px; border-radius: 16px; background: #0C0A08"><div style="font-size: 14px; color: #A39D95">Left after 5 losses in a row</div><div class="d" style="font-size: clamp(24px, 2.6cqw, 32px); letter-spacing: -0.03em; font-variant-numeric: tabular-nums">£<span data-out="left">904</span></div></div>
+</div>
+<div style="font-size: 14px; color: #A39D95">A worked example for learning, not advice.</div>
+</div>
+</div>
+</section>

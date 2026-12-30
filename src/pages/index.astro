@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Start from '../components/Start.astro';
+import Story from '../components/Story.astro';
+import Guide from '../components/Guide.astro';
+import Videos from '../components/Videos.astro';
+import Calculator from '../components/Calculator.astro';
+import Resources from '../components/Resources.astro';
+import Faq from '../components/Faq.astro';
+import Footer from '../components/Footer.astro';
+import VideoSheet from '../components/VideoSheet.astro';
+---
+<Base
+  title="Rich The Trader | Learn to trade and invest"
+  description="Trading and investing lessons in plain English. Join the free Telegram group or get the 600-page guide."
+>
+  <div class="root" style="container-type: inline-size; background: #0C0A08; color: #F5F2EC; font-family: Archivo, system-ui, sans-serif; font-size: 16px; line-height: 1.55; overflow-x: clip">
+    <Header />
+    <main>
+      <Hero />
+      <Start />
+      <Story />
+      <Guide />
+      <Videos />
+      <Calculator />
+      <Resources />
+      <Faq />
+    </main>
+    <Footer />
+  </div>
+  <VideoSheet />
+</Base>

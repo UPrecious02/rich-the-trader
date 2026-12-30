@@ -1,0 +1,34 @@
+---
+import BookPageLeft from './BookPageLeft.astro';
+import BookPageRight from './BookPageRight.astro';
+---
+<!--
+  Closed hardcover at rest. When it scrolls into view it tilts, the cover swings
+  open and two leaves keep turning in a loop. Each leaf's front matches the right
+  page and its back matches the left page, so the loop restart is invisible.
+  Tap pauses or resumes. See "Book" in global.css and site.js.
+-->
+<button class="book" type="button" data-book aria-pressed="false" aria-label="Pause or play the page-turning animation" style="position: relative; display: block; width: min(230px, 34cqw); aspect-ratio: 5 / 7; padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer">
+<span class="book-3d" style="position: absolute; inset: 0; display: block; transform-origin: 0 50%">
+<span aria-hidden="true" style="position: absolute; inset: -6px -8px -6px 0; border-radius: 3px 10px 10px 3px; background: #8A6A2A; box-shadow: 0 40px 80px rgba(0,0,0,0.55)"></span>
+<span style="position: absolute; inset: 0"><BookPageRight /></span>
+<span class="leaf" aria-hidden="true" style="position: absolute; inset: 0">
+<span class="face" style="position: absolute; inset: 0"><BookPageRight /></span>
+<span class="face face-back" style="position: absolute; inset: 0"><BookPageLeft /></span>
+</span>
+<span class="leaf" aria-hidden="true" style="position: absolute; inset: 0">
+<span class="face" style="position: absolute; inset: 0"><BookPageRight /></span>
+<span class="face face-back" style="position: absolute; inset: 0"><BookPageLeft /></span>
+</span>
+<span class="book-cover" style="position: absolute; inset: -6px -8px -6px 0">
+<span class="face" style="position: absolute; inset: 0; box-sizing: border-box; padding: 22px 20px; border-radius: 3px 10px 10px 3px; background: #C9A45A; box-shadow: inset 14px 0 0 #B08C45; color: #0C0A08; display: flex; flex-direction: column; justify-content: space-between">
+<span style="font-size: 12px; font-weight: 600; padding-left: 12px">Rich The Trader</span>
+<span class="d" style="font-size: clamp(26px, 7.4cqw, 36px); line-height: 0.94; letter-spacing: -0.04em; padding-left: 12px">Learn to trade &amp; invest</span>
+<span style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; padding-left: 12px"><span>The complete guide</span><span>600 pp.</span></span>
+</span>
+<span class="face face-back" aria-hidden="true" style="position: absolute; inset: 0; border-radius: 3px 10px 10px 3px; background: #8A6A2A">
+<span style="position: absolute; inset: 6px 0 6px 8px"><BookPageLeft /></span>
+</span>
+</span>
+</span>
+</button>
