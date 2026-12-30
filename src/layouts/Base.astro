@@ -1,6 +1,8 @@
 ---
 import '../styles/global.css';
 const { title, description } = Astro.props;
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const shareImage = new URL('/og.jpg', Astro.site).href;
 ---
 <!doctype html>
 <html lang="en">
@@ -10,10 +12,20 @@ const { title, description } = Astro.props;
 <title>{title}</title>
 <meta name="description" content={description}>
 <meta name="theme-color" content="#0C0A08">
+<link rel="canonical" href={pageUrl}>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rich The Trader">
+<meta property="og:url" content={pageUrl}>
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
-<meta property="og:type" content="website">
-<meta property="og:image" content="/images/rich-hero.jpg">
+<meta property="og:image" content={shareImage}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rich The Trader. Learn to trade. Properly.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={title}>
+<meta name="twitter:description" content={description}>
+<meta name="twitter:image" content={shareImage}>
 <script is:inline>document.documentElement.classList.add('js');</script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
